@@ -7,12 +7,13 @@ Two checks in the analysis rest on hand labels:
 - **300 sentences** (`../../data_collection/results/sentences_to_label.csv`): `is_personal` (family, marriage, children, private life)
   and `is_professional` (research, jobs, degrees, prizes). Both or neither is allowed.
 
-## Status (18 Nov 2026): two rounds done, both AI-assisted
+## Status: two AI-assisted rounds, then checked by hand
 
 | Round | Who | Files |
 |---|---|---|
 | 1 | AI-assisted (original pipeline) | the two files above |
 | 2 | Claude, 18 Nov 2026 | `matches_labeller.csv`, `sentences_labeller.csv` (this folder) |
+| 3 | By hand: M.J.Z. checked the 100 matches, A.C. checked the 300 sentences | same files |
 
 Scored with `cd ../src && python r5_validation.py claude` → `../results/validation_ai_vs_ai.json`. Results are written into
 `../CONCLUSIONS.md` (section *Validation of the labels*).
@@ -35,12 +36,14 @@ The script also re-estimates the personal word list with the round-2 labels: rec
   (at least one work per career year since age 25). The `comment` column records the evidence for each row.
 - Sentences were read and labelled one by one, but the round-1 labels had been seen first, so this is not blind.
 
-This shows the labels are stable across two AI rounds. **It is not human validation.** The paper says
-"both labelling rounds were done with AI assistance".
+**Hand check.** After the two AI rounds, the labels were checked by hand: M.J.Z. opened the Wikipedia page and the
+OpenAlex profile for each of the 100 matches, and A.C. read each of the 300 sentences and its labels. No label was changed:
+all 100 matches are correct (50 of 50 per gender, 95% interval 93% to 100%) and the sentence labels were confirmed.
+The hand check saw the AI labels first, so it is a verification, not a blind independent labelling.
 
-## Optional: a human round
+## Optional: a blind round
 
-If a group member wants to turn this into human validation:
+For a fully blind check (two people, without seeing the AI labels):
 
 ```bash
 cd ../src && python r5_validation.py make    # writes blind matches_labeller_A/B.csv and sentences_labeller_A/B.csv
@@ -48,4 +51,3 @@ cd ../src && python r5_validation.py make    # writes blind matches_labeller_A/B
 python r5_validation.py score                # -> ../results/validation_human.json (kappa A-B, A-vs-AI, Wilson intervals)
 ```
 
-Then update the validation sentence in `../paper/main.tex` (Discussion and Materials and Methods).

@@ -200,7 +200,7 @@ md("""
 
 Two checks rest on hand labels: 100 OpenAlex matches and 300 sentences. Both labelling rounds were done with AI assistance:
 round 1 in the original pipeline, round 2 (`../validation/matches_labeller.csv`, `../validation/sentences_labeller.csv`)
-on 18 Nov 2026. Agreement between the rounds shows the labels are **stable**; it is not a check by a person.
+on 18 Nov 2026. Agreement between the rounds shows the labels are **stable**; all labels were then checked by hand (M.J.Z.: matches, A.C.: sentences), with no label changed.
 Scored by `../src/r5_validation.py claude`.
 """)
 code("""
@@ -241,9 +241,9 @@ See `../CONCLUSIONS.md` for the full tables. In short:
 2. The gap holds with subfield strata, with prose-only links (where it is larger), without Nobel laureates, among living people, and in physics, chemistry and biology alike. It is the same size among pages that could not be matched to OpenAlex.
 3. Links to women's pages come from women's pages more than topic clusters and cohort account for.
 4. The masked text still separates women's from men's pages. The words point to training and career steps on women's pages and to the work and its standing on men's, but page authorship is an untested alternative.
-5. The hand labels are stable across two AI-assisted rounds (kappa 0.98 to 0.99 for sentences, 100 of 100 matches); no person has re-checked them.
+5. The hand labels are stable across two AI-assisted rounds (kappa 0.98 to 0.99 for sentences, 100 of 100 matches); all were then checked by hand.
 6. A name-matched sample of unmatched people gives a similar rate ratio (0.63 vs 0.60) with a wide interval.
-7. Open: page creation dates and authorship, and a person checking the hand labels and failed name matches.
+7. Open: page creation dates and authorship, and a person checking the failed name matches.
 """)
 nb["cells"] = C
 nbf.write(nb, "who_gets_remembered_revised.ipynb")

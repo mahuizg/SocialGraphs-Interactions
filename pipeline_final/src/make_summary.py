@@ -51,9 +51,9 @@ if VAL_AI or isinstance(_nm, dict):
     if VAL_AI:
         _sp, _sq = VAL_AI["sentences"]["is_personal"], VAL_AI["sentences"]["is_professional"]
         _w2 = VAL_AI["word_lists"]["second_pass_labels"]["personal"]
-        A(f"- **Hand labels are stable across two rounds, both AI-assisted.** All 100 ID matches were judged correct in both rounds "
+        A(f"- **Hand labels are stable across two AI-assisted rounds and were checked by hand.** All 100 ID matches were judged correct in both rounds "
           f"(50 of 50 per gender, 95% interval 93% to 100%); sentence labels agree with kappa {_sp['kappa']:.2f} (personal) and "
-          f"{_sq['kappa']:.2f} (professional). No person has re-checked them, and the paper says so.")
+          f"{_sq['kappa']:.2f} (professional). M.J.Z. then checked the 100 matches and A.C. the 300 sentences by hand; no label was changed (the hand check saw the AI labels, so it was not blind).")
         A(f"- **The personal-life word list stays dropped, for a corrected reason.** Its recall is {_w2['recall_female']:.0%} on women's "
           f"pages and {_w2['recall_male']:.0%} on men's, but the 95% interval of that difference is {ci(_w2['recall_diff_ci95'])}: "
           f"the list cannot be shown to work equally for both genders (earlier text implied a clear difference).")
@@ -229,8 +229,9 @@ if VAL_AI:
     fw_, mw_ = mc["by_gender_second_pass"]["female"], mc["by_gender_second_pass"]["male"]
     A("## Validation of the labels\n")
     A("Two checks rest on hand labels: 100 OpenAlex matches (is the profile the same person, does it cover the whole career) "
-      "and 300 sentences (personal, professional). **Both labelling rounds were done with AI assistance; no person has "
-      "re-labelled them.** The second round (18 Nov 2026) is a stability check, not human validation.\n")
+      "and 300 sentences (personal, professional). **Both labelling rounds were done with AI assistance, and all labels were "
+      "then checked by hand** (M.J.Z.: matches, A.C.: sentences; no label changed). The hand check saw the AI labels, so it is a "
+      "verification, not a blind round.\n")
     A("| Label | n | Agreement, round 1 vs 2 | Cohen's kappa | Positive, round 1 / 2 |\n|---|---|---|---|---|")
     for lab, x in (("Match correct", mc), ("Profile complete", mp), ("Sentence is personal", sp), ("Sentence is professional", sq)):
         k = "not defined (all positive)" if x["kappa"] is None else f"{x['kappa']:.2f}"
@@ -246,9 +247,8 @@ if VAL_AI:
 
 A("## What is still open\n")
 if VAL_AI:
-    A("1. **Human validation (optional).** Both labelling rounds were AI-assisted and agree closely (see *Validation of the labels*). "
-      "A person filling in blind sheets (`python r5_validation.py make`, then `score`) would turn this into human validation; "
-      "until then the paper says the labels were AI-assisted.")
+    A("1. **Blind human round (optional).** The labels come from two AI-assisted rounds and were checked by hand (see *Validation "
+      "of the labels*). Two people filling in blind sheets (`python r5_validation.py make`, then `score`) would add an independent kappa.")
 else:
     A("1. **Human validation.** `validation/` holds blind sheets for two people (100 matches, 300 sentences). Until they are filled in, "
       "the only labels are AI-assisted, and the paper must say so. 50 of 50 correct per gender has a 95% interval of 93% to 100%: "

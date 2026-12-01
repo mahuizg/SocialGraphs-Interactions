@@ -24,7 +24,7 @@ than men's pages at equal citations, field and birth decade, and are the pages w
 | RQ3 null | gender shuffled within field × decade | within link community × decade, over 10 Louvain partitions |
 | RQ2 | word lists, word ranking checked on the same data | cross-validated classifier against a stratified shuffle; word ranking within birth decade with a held-out half |
 | Selection | stated as a limitation | match rates, gap among unmatched pages, reweighting; name-matched sample of 601 unmatched people at equal citations |
-| Validation | AI-assisted labels | second independent labelling round (AI-assisted, 18 Nov 2026) with kappa and Wilson intervals; blind sheets for a human round can still be made |
+| Validation | AI-assisted labels | second AI-assisted labelling round (18 Nov 2026) with kappa and Wilson intervals, then a check by hand of all labels |
 | Result files | robustness run overwrote the main run | number of shuffles is in the file name |
 
 ## Run
@@ -68,4 +68,4 @@ Data collection (`../data_collection/src/01`–`05`) was not repeated. Collectio
 - Citations carry their own gender gap; the estimate is the gap on top of that.
 - Page creation date and creator are not in the data. Both are plausible explanations for part of RQ1 and RQ2.
 - Wikidata gender is binary for all but 14 people; those pages stay in the network but not in the comparisons.
-- Both labelling rounds (100 matches, 300 sentences) were AI-assisted; they agree closely but no person has checked them (see `validation/README.md`).
+- The labels (100 matches, 300 sentences) were made in two AI-assisted rounds and then checked by hand; the hand check saw the AI labels, so it was not blind (see `validation/README.md`).

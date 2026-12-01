@@ -12,7 +12,7 @@ The claim is **less embedded**, not *less visible*: we measure links between sci
 
 - **Among people who could not be matched by ID, the gap points the same way.** A name-matched random sample of unmatched people (188 accepted of 601, 82 women) gives a rate ratio of 0.63 [0.38, 1.05] at equal citations, against 0.60 [0.51, 0.70] for the same model on the ID-matched set (0.73 [0.44, 1.21] keeping only matches that pass the data check). Same direction and similar size, but the interval includes 1: consistent with the main result, not a confirmation on its own.
 - **Name matches checked from data:** 65 of 82 women and 84 of 106 men pass (about 79% for both); the failures are listed for a person to open.
-- **Hand labels are stable across two rounds, both AI-assisted.** All 100 ID matches were judged correct in both rounds (50 of 50 per gender, 95% interval 93% to 100%); sentence labels agree with kappa 0.99 (personal) and 0.98 (professional). No person has re-checked them, and the paper says so.
+- **Hand labels are stable across two AI-assisted rounds and were checked by hand.** All 100 ID matches were judged correct in both rounds (50 of 50 per gender, 95% interval 93% to 100%); sentence labels agree with kappa 0.99 (personal) and 0.98 (professional). M.J.Z. then checked the 100 matches and A.C. the 300 sentences by hand; no label was changed (the hand check saw the AI labels, so it was not blind).
 - **The personal-life word list stays dropped, for a corrected reason.** Its recall is 46% on women's pages and 33% on men's, but the 95% interval of that difference is [-0.18, 0.46]: the list cannot be shown to work equally for both genders (earlier text implied a clear difference).
 - **Nothing else changed:** RQ1, RQ2 and RQ3 numbers are as before.
 
@@ -176,7 +176,7 @@ Of the 60 strongest words from the unadjusted comparison, 100% keep their direct
 
 ## Validation of the labels
 
-Two checks rest on hand labels: 100 OpenAlex matches (is the profile the same person, does it cover the whole career) and 300 sentences (personal, professional). **Both labelling rounds were done with AI assistance; no person has re-labelled them.** The second round (18 Nov 2026) is a stability check, not human validation.
+Two checks rest on hand labels: 100 OpenAlex matches (is the profile the same person, does it cover the whole career) and 300 sentences (personal, professional). **Both labelling rounds were done with AI assistance, and all labels were then checked by hand** (M.J.Z.: matches, A.C.: sentences; no label changed). The hand check saw the AI labels, so it is a verification, not a blind round.
 
 | Label | n | Agreement, round 1 vs 2 | Cohen's kappa | Positive, round 1 / 2 |
 |---|---|---|---|---|
@@ -189,7 +189,7 @@ Matches correct: 50 of 50 women (95% interval 93% to 100%) and 50 of 50 men (93%
 
 ## What is still open
 
-1. **Human validation (optional).** Both labelling rounds were AI-assisted and agree closely (see *Validation of the labels*). A person filling in blind sheets (`python r5_validation.py make`, then `score`) would turn this into human validation; until then the paper says the labels were AI-assisted.
+1. **Blind human round (optional).** The labels come from two AI-assisted rounds and were checked by hand (see *Validation of the labels*). Two people filling in blind sheets (`python r5_validation.py make`, then `score`) would add an independent kappa.
 2. **Selection at equal citations.** Done for a sample of 601 unmatched people (see RQ1, Selection); the estimate points the same way but is imprecise. A larger name-matched sample, or a person checking the failed matches, would sharpen it.
 3. **Page age and authorship.** Creation date and creator per page (one revisions API call each) would test the two main alternative explanations: women's pages are newer, and they are written by fewer editors.
 4. **h-index** comes from the largest OpenAlex profile while citations are summed over split profiles; the single-profile row in the robustness table avoids the mismatch and gives the same answer.
